@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Pro League | The Revolutionary Trading Simulator</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#020203',
+                            blue: '#3b82f6',
+                            purple: '#9333ea',
+                            emerald: '#10b981',
+                            rose: '#f43f5e',
+                            glass: 'rgba(255, 255, 255, 0.03)',
+                            glassBorder: 'rgba(255, 255, 255, 0.05)',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        'ultra-tight': '-0.05em',
+                        'mega': '0.2em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Styles based on Trade Pro League Identity */
+        body {
+            background-color: #020203;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* TPL Typography */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 900;
+            font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+        }
+
+        .tpl-text {
+            font-weight: 900;
+            font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+        }
+
+        .tpl-label {
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #64748b;
+            /* slate-500 */
+        }
+
+        /* Glassmorphism TPL Style */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(59, 130, 246, 0.5);
+        }
+
+        /* Background Effects */
+        .bg-fx {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .blob-1 {
+            position: absolute;
+            top: -20%;
+            left: -20%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 60%);
+            filter: blur(120px);
+        }
+
+        .blob-2 {
+            position: absolute;
+            bottom: -20%;
+            right: -20%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.05) 0%, transparent 60%);
+            filter: blur(120px);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Maintenance Banner */
+        .maintenance-banner {
+            background: repeating-linear-gradient(45deg,
+                    #000,
+                    #000 10px,
+                    #1e1e1e 10px,
+                    #1e1e1e 20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fbbf24;
+            font-size: 0.75rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-align: center;
+            padding: 0.5rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* TradingView Specific */
+        .tradingview-widget-container {
+            height: 100% !important;
+            width: 100% !important;
+        }
+
+        /* Navigation Active State */
+        .nav-item.active {
+            background: rgba(59, 130, 246, 0.1);
+            border-right: 3px solid #3b82f6;
+            color: #fff;
+        }
+
+        .nav-item {
+            border-right: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+    </style>
+</head>
+
+<body class="selection:bg-brand-blue selection:text-white pt-8"> <!-- Padding top for banner -->
+
+    <!-- Background FX -->
+    <div class="bg-fx">
+        <div class="blob-1"></div>
+        <div class="blob-2"></div>
+    </div>
+
+    <!-- Maintenance Banner -->
+    <div class="maintenance-banner">
+        <i class="fas fa-hammer mr-2"></i> Site En Maintenance • Démonstration Officielle • Alpha V1.0.4
+    </div>
+
+    <div class="flex h-[calc(100vh-32px)] overflow-hidden">
+
+        <!-- Sidebar -->
+        <aside class="w-72 glass flex-shrink-0 flex flex-col border-r border-white/5 z-20 hidden md:flex">
+            <!-- Logo -->
+            <div class="h-24 flex items-center px-8 border-b border-white/5">
+                <div class="flex flex-col">
+                    <h1 class="text-2xl leading-none gradient-text">Trade Pro</h1>
+                    <h1 class="text-2xl leading-none text-white">League</h1>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 overflow-y-auto py-8 px-4 space-y-2">
+                <div class="px-4 mb-4 tpl-label">Main Protocol</div>
+
+                <a href="#" onclick="switchPage('trade')" id="nav-trade"
+                    class="nav-item active flex items-center gap-4 px-4 py-4 rounded-lg text-gray-400 hover:text-white group">
+                    <i
+                        class="fas fa-chart-line w-5 text-center group-hover:text-brand-blue transition-colors text-lg"></i>
+                    <span class="tpl-text text-sm">Trading Hub</span>
+                </a>
+
+                <a href="#" onclick="switchPage('dashboard')" id="nav-dashboard"
+                    class="nav-item flex items-center gap-4 px-4 py-4 rounded-lg text-gray-400 hover:text-white group">
+                    <i class="fas fa-grid-2 w-5 text-center group-hover:text-purple-400 transition-colors text-lg"></i>
+                    <span class="tpl-text text-sm">Dashboard</span>
+                </a>
+
+                <a href="#" onclick="switchPage('leaderboard')" id="nav-leaderboard"
+                    class="nav-item flex items-center gap-4 px-4 py-4 rounded-lg text-gray-400 hover:text-white group">
+                    <i class="fas fa-trophy w-5 text-center group-hover:text-yellow-400 transition-colors text-lg"></i>
+                    <span class="tpl-text text-sm">Rankings</span>
+                </a>
+
+                <div class="px-4 mt-8 mb-4 tpl-label">Personal Data</div>
+
+                <a href="#" onclick="switchPage('quests')" id="nav-quests"
+                    class="nav-item flex items-center gap-4 px-4 py-4 rounded-lg text-gray-400 hover:text-white group">
+                    <i class="fas fa-scroll w-5 text-center group-hover:text-red-400 transition-colors text-lg"></i>
+                    <span class="tpl-text text-sm">Quests</span>
+                </a>
+
+                <a href="#" onclick="switchPage('profile')" id="nav-profile"
+                    class="nav-item flex items-center gap-4 px-4 py-4 rounded-lg text-gray-400 hover:text-white group">
+                    <i
+                        class="fas fa-user-astronaut w-5 text-center group-hover:text-blue-400 transition-colors text-lg"></i>
+                    <span class="tpl-text text-sm">Profile</span>
+                </a>
+            </nav>
+
+            <!-- User Footer -->
+            <div class="p-6 border-t border-white/5 bg-white/5 backdrop-blur-md">
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-10 h-10 rounded bg-blue-600/20 flex items-center justify-center border border-blue-600/30 text-blue-500 font-black italic">
+                        U
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-black italic text-white truncate">USER ALPHA</p>
+                        <p class="text-[10px] uppercase tracking-wider text-gray-500 truncate">Pro Member</p>
+                    </div>
+                    <button class="text-gray-500 hover:text-white"><i class="fas fa-power-off"></i></button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col min-w-0 overflow-hidden relative">
+
+            <!-- Mobile Header -->
+            <header class="h-16 glass md:hidden flex items-center justify-between px-4 sticky top-0 z-30">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg font-black italic tracking-tighter">TPL</span>
+                </div>
+                <button class="text-white p-2">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </header>
+
+            <!-- Top Bar (Desktop) -->
+            <header
+                class="h-20 border-b border-white/5 hidden md:flex items-center justify-between px-8 bg-transparent">
+                <div>
+                    <h2 id="page-title" class="text-4xl text-white opacity-90">TRADING HUB</h2>
+                    <p class="tpl-label mt-1 text-blue-500">Global Market Access</p>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <!-- Balance Display -->
+                    <div class="flex flex-col items-end">
+                        <p class="tpl-label text-gray-500">Total Equity</p>
+                        <p class="text-2xl font-mono font-bold text-white tracking-tight">$12,450.00</p>
+                    </div>
+
+                    <div class="h-10 w-px bg-white/10"></div>
+
+                    <!-- Actions -->
+                    <div class="flex gap-2">
+                        <button
+                            class="w-10 h-10 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-colors border border-white/5">
+                            <i class="fas fa-bell"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable Content Area -->
+            <div class="flex-1 overflow-y-auto p-4 md:p-8 scroll-smooth" id="content-area">
+
+                <!-- PAGE: TRADING (Default) -->
+                <div id="page-trade" class="animate-in space-y-6 h-full flex flex-col">
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 h-full min-h-[600px]">
+                        <!-- Chart Area with TradingView -->
+                        <div
+                            class="lg:col-span-3 glass-panel p-1 flex flex-col relative overflow-hidden h-[600px] lg:h-auto">
+                            <!-- TradingView Widget BEGIN -->
+                            <div class="tradingview-widget-container">
+                                <div id="tradingview_12345" style="height:100%"></div>
+                                <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+                                <script type="text/javascript">
+                                    new TradingView.widget(
+                                        {
+                                            "autosize": true,
+                                            "symbol": "NASDAQ:AAPL",
+                                            "interval": "D",
+                                            "timezone": "Etc/UTC",
+                                            "theme": "dark",
+                                            "style": "1",
+                                            "locale": "en",
+                                            "toolbar_bg": "#f1f3f6",
+                                            "enable_publishing": false,
+                                            "allow_symbol_change": true,
+                                            "container_id": "tradingview_12345",
+                                            "backgroundColor": "rgba(0, 0, 0, 1)",
+                                            "gridColor": "rgba(255, 255, 255, 0.05)",
+                                            "hide_top_toolbar": false,
+                                            "save_image": false
+                                        }
+                                    );
+                                </script>
+                            </div>
+                            <!-- TradingView Widget END -->
+                        </div>
+
+                        <!-- Order Form -->
+                        <div class="glass-panel p-6 flex flex-col">
+                            <div class="mb-6 border-b border-white/5 pb-4">
+                                <h3 class="text-xl text-white mb-1">Execution</h3>
+                                <p class="tpl-label">Market Operations</p>
+                            </div>
+
+                            <!-- Market/Limit Tabs -->
+                            <div class="flex bg-black/40 p-1 rounded mb-6">
+                                <button
+                                    class="flex-1 py-2 text-xs font-black italic uppercase rounded bg-gray-800 text-white shadow-sm">Market</button>
+                                <button
+                                    class="flex-1 py-2 text-xs font-black italic uppercase rounded text-gray-500 hover:text-white">Limit</button>
+                            </div>
+
+                            <div class="space-y-5 flex-1">
+                                <div>
+                                    <label class="block tpl-label mb-2">Volume (Lots)</label>
+                                    <div class="relative">
+                                        <input type="number" value="0.01" step="0.01"
+                                            class="w-full bg-black/40 border border-white/10 rounded px-4 py-3 text-white font-mono font-bold focus:border-brand-blue focus:outline-none transition-all">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block tpl-label mb-2">SL (Price)</label>
+                                        <input type="number" placeholder="0.000"
+                                            class="w-full bg-black/40 border border-white/10 rounded px-4 py-3 text-white font-mono font-bold focus:border-red-500 focus:outline-none transition-all border-l-2 border-l-red-500/50">
+                                    </div>
+                                    <div>
+                                        <label class="block tpl-label mb-2">TP (Price)</label>
+                                        <input type="number" placeholder="0.000"
+                                            class="w-full bg-black/40 border border-white/10 rounded px-4 py-3 text-white font-mono font-bold focus:border-green-500 focus:outline-none transition-all border-l-2 border-l-green-500/50">
+                                    </div>
+                                </div>
+
+                                <div class="bg-blue-900/10 border border-blue-500/10 rounded p-4">
+                                    <div class="flex justify-between text-xs mb-2">
+                                        <span class="tpl-label text-blue-400">Risk Calculation</span>
+                                        <span class="font-mono font-bold text-white">$12.50 (1%)</span>
+                                    </div>
+                                    <div class="w-full bg-gray-800 h-1 rounded-full mt-1 overflow-hidden">
+                                        <div class="bg-blue-500 h-full w-[20%]"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 mt-6">
+                                <button
+                                    class="py-4 rounded bg-red-500 hover:bg-red-600 active:scale-95 transition-all text-white font-black italic uppercase shadow-lg shadow-red-500/20">
+                                    SELL
+                                </button>
+                                <button
+                                    class="py-4 rounded bg-emerald-500 hover:bg-emerald-600 active:scale-95 transition-all text-white font-black italic uppercase shadow-lg shadow-emerald-500/20">
+                                    BUY
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Positions Table -->
+                    <div class="glass-panel p-6 mt-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl">Open Positions</h3>
+                            <span
+                                class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-3 py-1 rounded border border-emerald-500/20">+
+                                $154.20 PNL</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead>
+                                    <tr class="tpl-label text-gray-500 border-b border-white/5">
+                                        <th class="py-4 font-black">Symbol</th>
+                                        <th class="py-4 font-black">Type</th>
+                                        <th class="py-4 font-black">Volume</th>
+                                        <th class="py-4 font-black">Entry</th>
+                                        <th class="py-4 font-black">Current</th>
+                                        <th class="py-4 font-black">Profit</th>
+                                        <th class="py-4 font-black text-right">Manage</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-white/5">
+                                    <tr class="hover:bg-white/5 transition-colors group">
+                                        <td class="py-4 font-bold text-white">EUR/USD</td>
+                                        <td class="py-4"><span
+                                                class="text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded text-[10px] font-black uppercase">BUY</span>
+                                        </td>
+                                        <td class="py-4 text-gray-300 font-mono">0.50</td>
+                                        <td class="py-4 font-mono text-gray-400">1.08200</td>
+                                        <td class="py-4 font-mono text-white">1.08450</td>
+                                        <td class="py-4 font-mono text-emerald-400 font-bold">+$125.00</td>
+                                        <td class="py-4 text-right">
+                                            <button class="text-gray-500 hover:text-white transition-colors"><i
+                                                    class="fas fa-cog"></i></button>
+                                            <button class="text-gray-500 hover:text-red-400 transition-colors ml-3"><i
+                                                    class="fas fa-times"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAGE: DASHBOARD -->
+                <div id="page-dashboard" class="hidden animate-in space-y-6">
+                    <!-- Dashboard Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="glass-panel p-6 flex flex-col justify-between h-32 relative overflow-hidden group">
+                            <div
+                                class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                                <i class="fas fa-chart-bar text-4xl"></i>
+                            </div>
+                            <p class="tpl-label">Total Volume</p>
+                            <p class="text-3xl font-mono font-bold text-white mt-2">245 <span
+                                    class="text-sm text-gray-500">Lots</span></p>
+                        </div>
+                        <div class="glass-panel p-6 flex flex-col justify-between h-32 relative overflow-hidden group">
+                            <div
+                                class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                                <i class="fas fa-check-circle text-4xl text-emerald-500"></i>
+                            </div>
+                            <p class="tpl-label">Win Rate</p>
+                            <p class="text-3xl font-mono font-bold text-emerald-400 mt-2">68%</p>
+                        </div>
+                        <div class="glass-panel p-6 flex flex-col justify-between h-32 relative overflow-hidden group">
+                            <div
+                                class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                                <i class="fas fa-coins text-4xl text-yellow-500"></i>
+                            </div>
+                            <p class="tpl-label">Avg Profit</p>
+                            <p class="text-3xl font-mono font-bold text-white mt-2">$45.20</p>
+                        </div>
+                        <div class="glass-panel p-6 flex flex-col justify-between h-32 relative overflow-hidden group">
+                            <div
+                                class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                                <i class="fas fa-crown text-4xl text-purple-500"></i>
+                            </div>
+                            <p class="tpl-label">Rank</p>
+                            <p class="text-3xl font-black italic text-purple-400 mt-2">Elite IV</p>
+                        </div>
+                    </div>
+
+                    <!-- Tasks Section -->
+                    <div class="glass-panel p-8">
+                        <div class="flex justify-between items-center mb-8">
+                            <div>
+                                <h3 class="text-2xl text-white mb-1">Protocol Quests</h3>
+                                <p class="tpl-label">Active Missions</p>
+                            </div>
+                            <button
+                                class="bg-white/5 hover:bg-white/10 text-white px-4 py-2 rounded text-xs font-bold uppercase transition border border-white/10">
+                                View All
+                            </button>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Task Item -->
+                            <div
+                                class="flex items-center p-4 rounded-lg bg-white/5 border border-white/5 hover:border-emerald-500/50 transition group">
+                                <div
+                                    class="w-10 h-10 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-500 mr-5 border border-emerald-500/20">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4
+                                        class="font-bold text-base text-white group-hover:text-emerald-400 transition-colors uppercase italic">
+                                        Analyze EUR/USD Trend</h4>
+                                    <p class="text-xs text-gray-500 mt-1">Daily Analysis • +50 XP</p>
+                                </div>
+                                <span
+                                    class="px-3 py-1 bg-emerald-500/20 text-emerald-400 text-[10px] font-black uppercase rounded tracking-wider">Completed</span>
+                            </div>
+
+                            <!-- Task Item -->
+                            <div
+                                class="flex items-center p-4 rounded-lg bg-white/5 border border-white/5 hover:border-white/20 transition group">
+                                <div
+                                    class="w-10 h-10 rounded bg-blue-500/10 flex items-center justify-center text-blue-500 mr-5 border border-blue-500/20">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4
+                                        class="font-bold text-base text-white group-hover:text-blue-400 transition-colors uppercase italic">
+                                        Reach 5% Weekly Gain</h4>
+                                    <p class="text-xs text-gray-500 mt-1">Performance Goal • +150 XP</p>
+                                </div>
+                                <span
+                                    class="px-3 py-1 bg-blue-500/20 text-blue-400 text-[10px] font-black uppercase rounded tracking-wider">In
+                                    Progress</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAGE: LEADERBOARD -->
+                <div id="page-leaderboard" class="hidden animate-in space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 mt-4">
+                        <div
+                            class="glass-panel p-6 border-yellow-500/20 relative overflow-hidden bg-gradient-to-b from-yellow-900/10 to-transparent">
+                            <div
+                                class="absolute -right-4 -top-4 text-8xl text-yellow-500/5 font-black italic select-none">
+                                1</div>
+                            <div class="flex flex-col items-center text-center">
+                                <div
+                                    class="w-20 h-20 rounded-full border-4 border-yellow-500 p-1 mb-4 shadow-[0_0_20px_rgba(234,179,8,0.3)]">
+                                    <img src="https://ui-avatars.com/api/?name=Alpha+Trader&background=random"
+                                        class="w-full h-full rounded-full" alt="Winner">
+                                </div>
+                                <h3 class="text-xl font-black italic text-yellow-400">Alpha Trader</h3>
+                                <p class="tpl-label mt-1 text-yellow-600">Grand Master</p>
+                                <div class="mt-6 w-full pt-4 border-t border-yellow-500/10">
+                                    <p class="text-3xl font-mono font-bold text-white">$45,230</p>
+                                    <p class="text-xs text-green-400 font-bold mt-1">ROI +124%</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- More cards could go here -->
+                    </div>
+
+                    <div class="glass-panel p-8">
+                        <h3 class="text-2xl text-white mb-6">Global Rankings</h3>
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="tpl-label border-b border-white/5">
+                                    <th class="py-4 px-4 w-16">#</th>
+                                    <th class="py-4 px-4">Trader</th>
+                                    <th class="py-4 px-4">Win Rate</th>
+                                    <th class="py-4 px-4">Trades</th>
+                                    <th class="py-4 px-4 text-right">Profit</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/5 text-sm">
+                                <tr class="hover:bg-white/5 transition-colors">
+                                    <td class="py-4 px-4 font-black text-yellow-400 text-lg italic">1</td>
+                                    <td class="py-4 px-4 flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded bg-gray-700"></div>
+                                        <span class="font-bold text-white">Alpha Trader</span>
+                                    </td>
+                                    <td class="py-4 px-4 font-mono text-emerald-400">85%</td>
+                                    <td class="py-4 px-4 font-mono text-gray-400">342</td>
+                                    <td class="py-4 px-4 text-right font-mono font-bold text-white">$45,230.00</td>
+                                </tr>
+                                <tr class="hover:bg-white/5 transition-colors">
+                                    <td class="py-4 px-4 font-black text-gray-500 text-lg italic">2</td>
+                                    <td class="py-4 px-4 flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded bg-gray-700"></div>
+                                        <span class="font-bold text-white">Crypto King</span>
+                                    </td>
+                                    <td class="py-4 px-4 font-mono text-emerald-400">72%</td>
+                                    <td class="py-4 px-4 font-mono text-gray-400">1,205</td>
+                                    <td class="py-4 px-4 text-right font-mono font-bold text-white">$38,150.50</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PAGE: QUESTS -->
+                <div id="page-quests" class="hidden animate-in space-y-8">
+                    <div class="glass-panel p-8 relative overflow-hidden">
+                        <div class="absolute right-0 top-0 p-8 opacity-10 pointer-events-none">
+                            <i class="fas fa-scroll text-9xl text-white"></i>
+                        </div>
+                        <h2 class="text-3xl text-white mb-2">Protocol Quests</h2>
+                        <p class="tpl-label text-gray-400">Complete objectives to earn XP and Rank Up</p>
+
+                        <div class="mt-4 w-full bg-gray-800 h-2 rounded-full overflow-hidden max-w-md">
+                            <div class="bg-gradient-to-r from-blue-500 to-purple-500 h-full w-[65%]"></div>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2 font-bold uppercase tracking-wider">Level 4 Progress: 65%
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Quest Card Active -->
+                        <div
+                            class="glass-panel p-6 border-l-4 border-l-blue-500 hover:bg-white/5 transition-colors group">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="bg-blue-500/20 text-blue-400 p-3 rounded-lg border border-blue-500/30">
+                                    <i class="fas fa-chart-line text-xl"></i>
+                                </div>
+                                <span
+                                    class="bg-blue-500/20 text-blue-400 text-[10px] font-black uppercase px-2 py-1 rounded">Daily</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Market
+                                Analyst</h3>
+                            <p class="text-sm text-gray-400 mt-2">Open 3 positions on major pairs with correct risk
+                                management.</p>
+                            <div class="mt-6">
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-gray-500 font-bold">Progress</span>
+                                    <span class="text-white font-bold">1/3</span>
+                                </div>
+                                <div class="w-full bg-gray-800 h-1 rounded-full overflow-hidden">
+                                    <div class="bg-blue-500 h-full w-[33%]"></div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center gap-2 text-xs font-bold text-gray-500">
+                                <i class="fas fa-gift text-yellow-500"></i> Reward: <span class="text-white">50
+                                    XP</span>
+                            </div>
+                        </div>
+
+                        <!-- Quest Card Locked -->
+                        <div class="glass-panel p-6 border-l-4 border-l-gray-700 opacity-75">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="bg-gray-700/50 text-gray-400 p-3 rounded-lg border border-gray-600/30">
+                                    <i class="fas fa-lock text-xl"></i>
+                                </div>
+                                <span
+                                    class="bg-gray-700/50 text-gray-400 text-[10px] font-black uppercase px-2 py-1 rounded">Locked</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-300">Sniper Elite</h3>
+                            <p class="text-sm text-gray-500 mt-2">Achieve 3 consecutive wins with > 1:3 Risk/Reward
+                                ratio.</p>
+                            <div class="mt-6 border-t border-white/5 pt-4">
+                                <p class="text-xs text-red-400 font-bold uppercase tracking-wider"><i
+                                        class="fas fa-ban mr-1"></i> Requires Level 5</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAGE: PROFILE -->
+                <div id="page-profile" class="hidden animate-in space-y-6">
+                    <!-- Profile Header -->
+                    <div class="glass-panel p-8 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-900/20 to-purple-900/20 z-0"></div>
+                        <div class="relative z-10 flex flex-col md:flex-row items-center gap-8">
+                            <div
+                                class="w-32 h-32 rounded-full border-4 border-blue-500/50 p-1 relative group cursor-pointer">
+                                <img src="https://ui-avatars.com/api/?name=User+Alpha&background=0D8ABC&color=fff"
+                                    class="w-full h-full rounded-full shadow-2xl group-hover:opacity-80 transition-opacity"
+                                    alt="Profile">
+                                <div
+                                    class="absolute bottom-0 right-0 bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center border-2 border-black">
+                                    <i class="fas fa-camera text-xs"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1 text-center md:text-left">
+                                <div class="flex items-center justify-center md:justify-start gap-4 mb-2">
+                                    <h2 class="text-3xl font-black italic text-white uppercase">User Alpha</h2>
+                                    <span
+                                        class="bg-purple-500 text-white text-[10px] font-black uppercase px-2 py-1 rounded tracking-wider">Pro
+                                        Member</span>
+                                </div>
+                                <p class="text-gray-400 max-w-md mx-auto md:mx-0">Elite trader focused on FX majors and
+                                    Crypto scalping. Climbing the ladder to Grand Master.</p>
+
+                                <div class="flex items-center justify-center md:justify-start gap-6 mt-6">
+                                    <div class="text-center">
+                                        <p class="text-2xl font-bold text-white">Elite IV</p>
+                                        <p class="text-[10px] uppercase tracking-wider text-gray-500">Current Rank</p>
+                                    </div>
+                                    <div class="w-px h-10 bg-white/10"></div>
+                                    <div class="text-center">
+                                        <p class="text-2xl font-bold text-white">#142</p>
+                                        <p class="text-[10px] uppercase tracking-wider text-gray-500">Global Pos</p>
+                                    </div>
+                                    <div class="w-px h-10 bg-white/10"></div>
+                                    <div class="text-center">
+                                        <p class="text-2xl font-bold text-white">245</p>
+                                        <p class="text-[10px] uppercase tracking-wider text-gray-500">Total Trades</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button
+                                class="px-6 py-3 bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition rounded text-sm font-bold uppercase tracking-wider">
+                                <i class="fas fa-cog mr-2"></i> Settings
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Character/Loadout Section -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Character Model (Left) -->
+                        <div
+                            class="glass-panel p-6 flex flex-col items-center justify-center min-h-[400px] border-blue-500/20 relative overflow-hidden bg-[url('https://img.freepik.com/free-photo/view-futuristic-person-listening-music-headphones_23-2151072937.jpg?t=st=1707767000~exp=1707770600~hmac=YOUR_HASH')] bg-cover bg-center group">
+                            <div class="absolute inset-0 bg-black/60 group-hover:bg-black/40 transition-colors"></div>
+
+                            <div class="relative z-10 text-center">
+                                <div
+                                    class="w-64 h-80 bg-gray-900/50 border border-white/10 rounded-xl flex items-center justify-center mb-4">
+                                    <i class="fas fa-user-astronaut text-6xl text-gray-600"></i>
+                                    <p class="absolute bottom-4 text-xs text-gray-500 uppercase font-bold">3D Avatar
+                                        Preview</p>
+                                </div>
+                                <button
+                                    class="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2 rounded font-black italic uppercase text-sm shadow-lg shadow-blue-600/20 transition-all transform hover:translate-y-[-2px]">
+                                    Customize Avatar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Badge/Stats (Right) -->
+                        <div class="md:col-span-2 space-y-6">
+                            <div class="glass-panel p-6">
+                                <h3 class="text-lg font-bold text-white mb-4"><i
+                                        class="fas fa-medal text-yellow-500 mr-2"></i> Achievements</h3>
+                                <div class="grid grid-cols-4 gap-4">
+                                    <div
+                                        class="aspect-square bg-white/5 rounded-lg border border-white/10 flex flex-col items-center justify-center hover:bg-white/10 transition cursor-pointer group">
+                                        <i
+                                            class="fas fa-rocket text-2xl text-purple-500 mb-2 group-hover:scale-110 transition-transform"></i>
+                                        <span class="text-[10px] uppercase font-bold text-gray-400">Early Bird</span>
+                                    </div>
+                                    <div
+                                        class="aspect-square bg-white/5 rounded-lg border border-white/10 flex flex-col items-center justify-center hover:bg-white/10 transition cursor-pointer group">
+                                        <i
+                                            class="fas fa-bullseye text-2xl text-red-500 mb-2 group-hover:scale-110 transition-transform"></i>
+                                        <span class="text-[10px] uppercase font-bold text-gray-400">Sniper</span>
+                                    </div>
+                                    <div
+                                        class="aspect-square bg-white/5 rounded-lg border border-white/10 flex flex-col items-center justify-center hover:bg-white/10 transition cursor-pointer group">
+                                        <i
+                                            class="fas fa-gem text-2xl text-blue-400 mb-2 group-hover:scale-110 transition-transform"></i>
+                                        <span class="text-[10px] uppercase font-bold text-gray-400">Diamond</span>
+                                    </div>
+                                    <div
+                                        class="aspect-square bg-black/40 rounded-lg border border-white/5 flex flex-col items-center justify-center opacity-50">
+                                        <i class="fas fa-lock text-xl text-gray-600 mb-2"></i>
+                                        <span class="text-[10px] uppercase font-bold text-gray-600">Locked</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="glass-panel p-6">
+                                <h3 class="text-lg font-bold text-white mb-4"><i
+                                        class="fas fa-chart-pie text-emerald-500 mr-2"></i> Performance Stats</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1">
+                                            <span class="text-gray-400">Win Rate (Forex)</span>
+                                            <span class="text-white font-bold">72%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-800 h-1 rounded-full overflow-hidden">
+                                            <div class="bg-emerald-500 h-full w-[72%]"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1">
+                                            <span class="text-gray-400">Win Rate (Crypto)</span>
+                                            <span class="text-white font-bold">58%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-800 h-1 rounded-full overflow-hidden">
+                                            <div class="bg-yellow-500 h-full w-[58%]"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1">
+                                            <span class="text-gray-400">Risk Management Score</span>
+                                            <span class="text-white font-bold">9.2/10</span>
+                                        </div>
+                                        <div class="w-full bg-gray-800 h-1 rounded-full overflow-hidden">
+                                            <div class="bg-blue-500 h-full w-[92%]"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript Handling -->
+    <script>
+        function switchPage(pageId) {
+            // Update Navigation Highlighting
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+
+            const activeNav = document.getElementById('nav-' + pageId);
+            if (activeNav) activeNav.classList.add('active');
+
+            // Update Content Areas
+            const pages = ['trade', 'leaderboard', 'dashboard', 'quests', 'profile'];
+            pages.forEach(id => {
+                const el = document.getElementById('page-' + id);
+                if (el) {
+                    if (id === pageId) {
+                        el.classList.remove('hidden');
+                        el.classList.remove('animate-in'); // Reset animation hook
+                        void el.offsetWidth; // Trigger reflow
+                        el.classList.add('animate-in');
+
+                        // If switching to trade page, force window resize event to fix TradingView
+                        if (id === 'trade') {
+                            window.dispatchEvent(new Event('resize'));
+                        }
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                }
+            });
+
+            // Update Header Title
+            const titles = {
+                'trade': 'TRADING HUB',
+                'leaderboard': 'ELITE RANKINGS',
+                'dashboard': 'COMMAND CENTER',
+                'quests': 'QUEST LOG',
+                'profile': 'OPERATIVE PROFILE'
+            };
+            const subtitles = {
+                'trade': 'Global Market Access',
+                'leaderboard': 'Hall of Fame',
+                'dashboard': 'Performance Metrics',
+                'quests': 'Active Missions',
+                'profile': 'Identity & Stats'
+            }
+
+            const titleEl = document.getElementById('page-title');
+            if (titleEl) {
+                titleEl.textContent = titles[pageId] || 'TRADE PRO LEAGUE';
+                if (titleEl.nextElementSibling) titleEl.nextElementSibling.textContent = subtitles[pageId] || 'Protocol';
+            }
+        }
+    </script>
+</body>
+
+</html>
